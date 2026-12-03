@@ -1,0 +1,28 @@
+# Full load, 2026-11-27 10:05 UTC, perintah: docker compose up -d --build
+Pipeline kilatmart load step finished in 0.51 seconds
+1 load package(s) were loaded to destination duckdb and into dataset raw
+The duckdb destination used duckdb:////data/analytics.duckdb location to store data
+Load package 1795773953.6554914 is LOADED and contains no failed jobs
+ROWS_THIS_RUN {'orders': 5, 'shipments': 3}
+TOTAL_ROWS {'raw.orders': 5, 'raw.shipments': 3, 'mart.sales_per_day': 3, 'mart.order_shipments': 5}
+=== describe raw.shipments
+['column_name', 'column_type', 'null', 'key', 'default', 'extra']
+('shipment_id', 'VARCHAR', 'NO', None, None, None)
+('order_ref', 'VARCHAR', 'YES', None, None, None)
+('courier', 'VARCHAR', 'YES', None, None, None)
+('status', 'VARCHAR', 'YES', None, None, None)
+('dispatched_at', 'TIMESTAMP WITH TIME ZONE', 'YES', None, None, None)
+('_dlt_load_id', 'VARCHAR', 'NO', None, None, None)
+('_dlt_id', 'VARCHAR', 'NO', None, None, None)
+=== select * from mart.order_shipments
+['order_id', 'customer', 'item', 'order_total', 'order_status', 'shipment_id', 'courier', 'shipment_status', 'dispatched_at']
+(1, 'Andi', 'Kopi', Decimal('100000'), 'shipped', 'KC-0002', 'SiCepat', 'in_transit', datetime.datetime(2026, 11, 21, 8, 30, tzinfo=<StaticTzInfo 'Etc/UTC'>))
+(2, 'Sari', 'Teh', Decimal('30000'), 'shipped', 'KC-0001', 'JNE', 'delivered', datetime.datetime(2026, 11, 20, 16, 0, tzinfo=<StaticTzInfo 'Etc/UTC'>))
+(3, 'Budi', 'Gula', Decimal('75000'), 'pending', None, None, None, None)
+(4, 'Dewi', 'Kopi', Decimal('50000'), 'cancelled', None, None, None, None)
+(5, 'Rina', 'Teh', Decimal('90000'), 'shipped', 'KC-0003', 'JNT', 'dispatched', datetime.datetime(2026, 11, 22, 11, 15, tzinfo=<StaticTzInfo 'Etc/UTC'>))
+=== select * from mart.sales_per_day
+['sale_date', 'order_count', 'gross_revenue', 'paid_order_count']
+(datetime.date(2026, 11, 20), 2, Decimal('130000'), 2)
+(datetime.date(2026, 11, 21), 1, Decimal('0'), 0)
+(datetime.date(2026, 11, 22), 1, Decimal('90000'), 1)

@@ -1,4 +1,4 @@
-"""ELT KilatMart: orders (PostgreSQL) dan shipments (mock KirimCepat) -> DuckDB dataset raw, lalu transform.sql."""
+"""ELT KilatMart: orders (PostgreSQL) dan shipments (mock KirimCepat) -> DuckDB dataset raw, lalu transform.sql -> schema mart."""
 import os
 
 import dlt
@@ -54,8 +54,8 @@ def main():
     with pipeline.sql_client() as client:
         client.execute_sql(sql)
         totals = {
-            t: client.execute_sql(f"select count(*) from raw.{t}")[0][0]
-            for t in ("orders", "shipments", "sales_per_day")
+            t: client.execute_sql(f"select count(*) from {t}")[0][0]
+            for t in ("raw.orders", "raw.shipments", "mart.sales_per_day", "mart.order_shipments")
         }
     print("TOTAL_ROWS", totals)
 

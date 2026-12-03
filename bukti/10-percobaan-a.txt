@@ -1,0 +1,76 @@
+# Percobaan A (kolom promo_code), 2026-11-27 10:06 UTC
+=== describe raw.orders
+['column_name', 'column_type', 'null', 'key', 'default', 'extra']
+('id', 'BIGINT', 'NO', None, None, None)
+('customer', 'VARCHAR', 'NO', None, None, None)
+('item', 'VARCHAR', 'NO', None, None, None)
+('qty', 'BIGINT', 'NO', None, None, None)
+('price', 'DECIMAL(12,0)', 'NO', None, None, None)
+('status', 'VARCHAR', 'NO', None, None, None)
+('created_at', 'TIMESTAMP WITH TIME ZONE', 'NO', None, None, None)
+('updated_at', 'TIMESTAMP WITH TIME ZONE', 'NO', None, None, None)
+('_dlt_load_id', 'VARCHAR', 'NO', None, None, None)
+('_dlt_id', 'VARCHAR', 'NO', None, None, None)
+=== TAHAP 1: ALTER TABLE saja
+ALTER TABLE
+ Container kilatmart-a3-ai-db-1  Running
+ Container kilatmart-a3-ai-mock-kirimecepat-1  Running
+Pipeline kilatmart load step finished in 0.26 seconds
+1 load package(s) were loaded to destination duckdb and into dataset raw
+The duckdb destination used duckdb:////data/analytics.duckdb location to store data
+Load package 1795773985.9943714 is LOADED and contains no failed jobs
+ROWS_THIS_RUN {'shipments': 3}
+TOTAL_ROWS {'raw.orders': 6, 'raw.shipments': 3, 'mart.sales_per_day': 4, 'mart.order_shipments': 6}
+=== describe raw.orders
+['column_name', 'column_type', 'null', 'key', 'default', 'extra']
+('id', 'BIGINT', 'NO', None, None, None)
+('customer', 'VARCHAR', 'NO', None, None, None)
+('item', 'VARCHAR', 'NO', None, None, None)
+('qty', 'BIGINT', 'NO', None, None, None)
+('price', 'DECIMAL(12,0)', 'NO', None, None, None)
+('status', 'VARCHAR', 'NO', None, None, None)
+('created_at', 'TIMESTAMP WITH TIME ZONE', 'NO', None, None, None)
+('updated_at', 'TIMESTAMP WITH TIME ZONE', 'NO', None, None, None)
+('_dlt_load_id', 'VARCHAR', 'NO', None, None, None)
+('_dlt_id', 'VARCHAR', 'NO', None, None, None)
+=== TAHAP 2: insert order dengan promo_code
+INSERT 0 1
+ Container kilatmart-a3-ai-db-1  Running
+ Container kilatmart-a3-ai-mock-kirimecepat-1  Running
+Pipeline kilatmart load step finished in 0.29 seconds
+1 load package(s) were loaded to destination duckdb and into dataset raw
+The duckdb destination used duckdb:////data/analytics.duckdb location to store data
+Load package 1795773991.1442566 is LOADED and contains no failed jobs
+ROWS_THIS_RUN {'orders': 1, 'shipments': 3}
+TOTAL_ROWS {'raw.orders': 7, 'raw.shipments': 3, 'mart.sales_per_day': 4, 'mart.order_shipments': 7}
+=== describe raw.orders
+['column_name', 'column_type', 'null', 'key', 'default', 'extra']
+('id', 'BIGINT', 'NO', None, None, None)
+('customer', 'VARCHAR', 'NO', None, None, None)
+('item', 'VARCHAR', 'NO', None, None, None)
+('qty', 'BIGINT', 'NO', None, None, None)
+('price', 'DECIMAL(12,0)', 'NO', None, None, None)
+('status', 'VARCHAR', 'NO', None, None, None)
+('created_at', 'TIMESTAMP WITH TIME ZONE', 'NO', None, None, None)
+('updated_at', 'TIMESTAMP WITH TIME ZONE', 'NO', None, None, None)
+('_dlt_load_id', 'VARCHAR', 'NO', None, None, None)
+('_dlt_id', 'VARCHAR', 'NO', None, None, None)
+('promo_code', 'VARCHAR', 'YES', None, None, None)
+=== select id, customer, promo_code from raw.orders order by id
+['id', 'customer', 'promo_code']
+(1, 'Andi', None)
+(2, 'Sari', None)
+(3, 'Budi', None)
+(4, 'Dewi', None)
+(5, 'Rina', None)
+(6, 'Budi', None)
+(7, 'Citra', 'HEMAT10')
+=== select order_id, customer, order_status, shipment_id from mart.order_shipments
+['order_id', 'customer', 'order_status', 'shipment_id']
+(1, 'Andi', 'shipped', 'KC-0002')
+(2, 'Sari', 'shipped', 'KC-0001')
+(3, 'Budi', 'pending', None)
+(4, 'Dewi', 'cancelled', None)
+(5, 'Rina', 'shipped', 'KC-0003')
+(6, 'Budi', 'paid', None)
+(7, 'Citra', 'paid', None)

@@ -1,5 +1,7 @@
 # Draf isi slide 3 sampai 5 (bagian Faqih)
 
+> Catatan 27 Nov: ini draf lama untuk deck v1 (8 slide). Deck v2 ada di deck/kilatmart-a3-deck.pdf (dibangun dari deck/build-deck.js), angkanya dari bukti/07-10.
+
 Angka diambil dari run nyata 2026-11-24, log di `bukti/`. Story yang merapikan jadi slide.
 
 ## Slide 3: Konfigurasi dlt dan sumber data
